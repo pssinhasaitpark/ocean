@@ -1,437 +1,67 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Project Index</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Web-Apps</title>
+<meta name="claude:search" content="A searchable index of web platforms and past client websites. Filter cards by domain, tech and status.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Schibsted+Grotesk:wght@400;600&display=swap">
 <style>
-/* Layout: sticky search + platform tabs on top, filter rail left on desktop, sectioned card grid right. */
-:root{
-  --bg:#EDF1F3; --surface:#FFFFFF; --surface-2:#F4F7F8; --ink:#14212B; --muted:#586873; --line:#D3DCE1;
-  --accent:#D9480F; --accent-ink:#FFFFFF; --accent-soft:#FBE6DB;
-  --play:#168A55; --ios:#2563C9; --web:#7048C9; --apk:#B7791F; --test:#B7791F; --client:#53666F;
-  --ok:#157347; --warn:#8A5A00; --info:#1F5FBF; --bad:#B42318;
-  --font-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
-  --font-body:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;
-  --font-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0E1519; --surface:#152028; --surface-2:#1B2A33; --ink:#E5ECF0; --muted:#92A3AD; --line:#27363F;
-    --accent:#FF8A4C; --accent-ink:#1A0D05; --accent-soft:#3A2215;
-    --play:#3DD08C; --ios:#6E9BFF; --web:#A58BFF; --apk:#E3AE4A; --test:#E3AE4A; --client:#8EA3AE;
-    --ok:#4ADE96; --warn:#E3AE4A; --info:#7BA7FF; --bad:#FF8B7E;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0E1519; --surface:#152028; --surface-2:#1B2A33; --ink:#E5ECF0; --muted:#92A3AD; --line:#27363F;
-  --accent:#FF8A4C; --accent-ink:#1A0D05; --accent-soft:#3A2215;
-  --play:#3DD08C; --ios:#6E9BFF; --web:#A58BFF; --apk:#E3AE4A; --test:#E3AE4A; --client:#8EA3AE;
-  --ok:#4ADE96; --warn:#E3AE4A; --info:#7BA7FF; --bad:#FF8B7E;
-  color-scheme:dark;
-}
+:root{--bg:#EDF1F3;--card:#fff;--ink:#14212B;--mut:#586873;--line:#D3DCE1;--acc:#D9480F;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1519;--card:#152028;--ink:#E5ECF0;--mut:#92A3AD;--line:#27363F;--acc:#FF8A4C;--on:#1A0D05;color-scheme:dark}}
 *{box-sizing:border-box}
-body{
-  background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:15px; line-height:1.5;
-  padding-block:28px 56px;
-  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
-}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-.wrap{max-width:1260px;margin:0 auto}
-h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.15}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-
-.head{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.head h1{font-size:clamp(30px,5vw,46px);font-weight:700;letter-spacing:-.02em}
-.head p{margin:8px 0 0;color:var(--muted);max-width:62ch}
-.theme{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:13px}
-.theme:hover{border-color:var(--accent)}
-
-.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:22px}
-.stack div{background:var(--surface);padding:10px 14px;min-width:0}
-.stack b{display:block;font-family:var(--font-mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
-.stack span{font-size:13.5px}
-
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:14px 12px;margin-top:10px;display:grid;gap:10px}
-.searchrow{display:flex;gap:8px}
-.search{flex:1;min-width:0;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit}
-.search::placeholder{color:var(--muted)}
-.ftoggle{display:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0 14px}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
-.tab{flex:none;background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-weight:500;display:flex;gap:8px;align-items:center;white-space:nowrap}
-.tab .n{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
-.tab:hover{border-color:var(--ink)}
-.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.tab[aria-pressed="true"] .n{color:inherit;opacity:.85}
-
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;margin-top:14px;align-items:start}
-aside{display:grid;gap:20px;min-width:0}
-.fg h3{font-family:var(--font-mono);font-weight:500;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;display:flex;gap:6px;align-items:center}
-.chip .n{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
-.chip:hover{border-color:var(--ink)}
-.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
-.chip[aria-pressed="true"] .n{color:var(--ink)}
-.sel{width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
-.clear{background:none;border:none;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px;justify-self:start;font-size:13.5px}
-.legend{font-size:12.5px;color:var(--muted);line-height:1.45}
-
-.count{margin:0 0 6px;color:var(--muted);font-size:13.5px}
-.sec{margin-top:26px}
-.sec:first-of-type{margin-top:8px}
-.sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
-.sec-h h2{font-size:22px;font-weight:600}
-.sec-h .n{font-family:var(--font-mono);font-size:12.5px;color:var(--muted)}
-.sec-note{flex-basis:100%;margin:0;color:var(--muted);font-size:13.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:9px;min-width:0}
-.card:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}
-.top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
-.plats{display:flex;gap:10px;flex-wrap:wrap}
-.plat{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:flex;gap:5px;align-items:center}
-.plat i{width:8px;height:8px;border-radius:50%;background:var(--client);display:block}
-.plat[data-k="play"] i{background:var(--play)}
-.plat[data-k="ios"] i{background:var(--ios)}
-.plat[data-k="web"] i{background:var(--web)}
-.plat[data-k="apk"] i,.plat[data-k="test"] i{background:var(--apk)}
-.pill{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;border:1px solid currentColor}
-.pill[data-s="active"]{color:var(--ok)}
-.pill[data-s="testing"]{color:var(--warn)}
-.pill[data-s="staging"]{color:var(--info)}
-.pill[data-s="verify"]{color:var(--bad)}
-.card h3{font-size:18px;font-weight:600}
-.desc{margin:0;color:var(--muted);font-size:14px}
-.note{margin:0;font-size:12.5px;color:var(--muted);border-left:2px solid var(--line);padding-left:8px}
-.tags{display:flex;flex-wrap:wrap;gap:5px}
-.tag{font-size:12px;border-radius:5px;padding:1px 7px;background:var(--surface-2);border:1px solid var(--line)}
-.tag.dom{background:transparent}
-.ids{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
-.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
-.lk{font-size:13px;font-weight:500;text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:4px 10px;background:var(--surface-2)}
-.lk:hover{border-color:var(--accent);color:var(--accent)}
-.empty{border:1px dashed var(--line);border-radius:10px;padding:32px 16px;text-align:center;color:var(--muted);display:grid;gap:10px;justify-items:center}
-
-@media (max-width:899px){
-  .layout{grid-template-columns:minmax(0,1fr)}
-  aside{display:none}
-  aside.open{display:grid}
-  .ftoggle{display:block}
-}
-@media (prefers-reduced-motion:no-preference){
-  .card,.lk,.chip,.tab{transition:border-color .15s,color .15s,background .15s}
-}
-</style>
-
-<div class="wrap">
-  <header class="head">
-    <div>
-      <h1>Project Index</h1>
-      <p>Every app and site from your notes, sorted by platform, tech and domain. Duplicate entries are merged into one card per product.</p>
-    </div>
-    <button class="theme" id="theme" type="button">Switch theme</button>
-  </header>
-
-  <section class="stack" aria-label="Tech stack from your notes">
-    <div><b>Mobile</b><span>Flutter, React Native, Swift, Shopify APIs</span></div>
-    <div><b>Frontend</b><span>React.js</span></div>
-    <div><b>Backend</b><span>Node.js + Express, Next.js, Python (Django)</span></div>
-    <div><b>Database</b><span>MongoDB, MySQL / PostgreSQL, SQLite</span></div>
-    <div><b>PHP</b><span>Laravel, CodeIgniter (legacy)</span></div>
-  </section>
-
-  <div class="bar">
-    <div class="searchrow">
-      <input class="search" id="q" type="search" placeholder="Search name, package id, tech or domain" aria-label="Search projects" autocomplete="off">
-      <button class="ftoggle" id="ftoggle" type="button" aria-expanded="false">Filters</button>
-    </div>
-    <div class="tabs" id="tabs" role="group" aria-label="Platform"></div>
-  </div>
-
-  <div class="layout">
-    <aside id="aside">
-      <div class="fg"><h3>Group by</h3>
-        <select class="sel" id="group" aria-label="Group by">
-          <option value="type">Type (mobile, web, client, archive)</option>
-          <option value="dom">Domain</option>
-          <option value="tech">Tech</option>
-          <option value="none">No grouping</option>
-        </select>
-      </div>
-      <div class="fg"><h3>Domain</h3><div class="chips" id="f-dom"></div></div>
-      <div class="fg"><h3>Tech</h3><div class="chips" id="f-tech"></div></div>
-      <div class="fg"><h3>Status</h3><div class="chips" id="f-st"></div></div>
-      <button class="clear" id="clear" type="button">Clear all filters</button>
-      <p class="legend">Status comes from your notes. Nothing was re-checked online, so "Active" means listed as current and "Needs check" means only an APK mirror link was found.</p>
-    </aside>
-    <main>
-      <p class="count" id="count" aria-live="polite"></p>
-      <div id="results"></div>
-    </main>
-  </div>
-</div>
-
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Schibsted Grotesk',system-ui,sans-serif;padding:24px 16px 48px}
+main{max-width:1160px;margin:auto}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;line-height:1.2}
+h1{font-size:clamp(30px,5vw,46px)}h2{margin:28px 0 12px;font-size:22px}
+p{margin:0}.mut{color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+input{flex:1 1 240px;min-width:0}button{cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:12px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+small{color:var(--mut)}a{color:var(--acc);font-weight:600;margin-right:12px}
+.links{margin-top:auto;overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>Project Index</h1>
+<p class="mut">Web platforms and past client websites. Status comes from your notes and was not re-checked online.</p>
+<p class="row mut">Frontend: React.js. Backend: Node.js + Express, Next.js, Python (Django). Database: MongoDB, MySQL / PostgreSQL, SQLite. PHP: Laravel, CodeIgniter (legacy).</p>
+<div class="row"><input id="q" type="search" placeholder="Search name, tech or domain" aria-label="Search"><select id="dom" aria-label="Domain"></select><select id="tech" aria-label="Tech"></select><select id="st" aria-label="Status"></select></div>
+<div class="row" id="tabs"></div>
+<p class="mut row" id="count"></p><div id="out"></div>
+</main>
 <script>
-(function(){
-var P=function(id){return 'https://play.google.com/store/apps/details?id='+id;};
-var IOS=function(slug,id,cc){return 'https://apps.apple.com/'+(cc||'in')+'/app/'+slug+'/id'+id;};
-var APK=function(u){return u;};
-
-var D=[
-/* ---------- Mobile apps (Play Store / App Store) ---------- */
-{n:"BLF Live (OTT)",d:"OTT streaming platform to watch your favorite content whenever and wherever you want.",dom:"Entertainment & OTT",tech:["Flutter","Swift"],st:"active",ids:["com.ps.blf_prime_video"],links:[["play","Play Store",P("com.ps.blf_prime_video")],["ios","App Store",IOS("blf-live","6448539513","us")],["web","Web app","https://blflive.com/"]]},
-{n:"Rain Reminder",d:"Weather forecast app that tells you when it will rain so you never forget your umbrella.",dom:"Utilities",tech:["Flutter","Swift"],st:"active",ids:["com.ps.weather"],links:[["play","Play Store",P("com.ps.weather")],["ios","App Store (RW Rain Reminder)",IOS("rw-rain-reminder","1602889868","tt")]]},
-{n:"Kabs FitFactory",d:"Fitness store app built on Shopify APIs.",dom:"Health & fitness",tech:["Shopify"],st:"active",ids:["com.ps.kabs"],links:[["play","Play Store",P("com.ps.kabs")]]},
-{n:"Anshul Bijoux",d:"Jewellery shopping app built on Shopify APIs.",dom:"E-commerce & retail",tech:["Shopify"],st:"active",ids:["com.ps.anshulbijoux"],links:[["play","Play Store",P("com.ps.anshulbijoux")]]},
-{n:"Electrolife",d:"Service and shopping app offering home services and shopping.",dom:"Services & marketplace",tech:[],st:"active",ids:["com.electrolife"],links:[["play","Play Store",P("com.electrolife")]]},
-{n:"Kirar Dhakad Jeevansathi",d:"Jeevansathi (matchmaking) community app.",dom:"Social & dating",tech:["Flutter"],st:"active",ids:["com.ps.jivansathigroup"],links:[["play","Play Store",P("com.ps.jivansathigroup")]]},
-{n:"Order On Click",d:"Online shopping, home delivery and hire-on-rent services across India, run with Electro Life Technical (India) Pvt. Ltd.",dom:"E-commerce & retail",tech:["Next.js","Laravel"],note:"Your notes list the web build as both React/Next.js and PHP/Laravel. Confirm which is current.",st:"active",ids:["com.india.orderonclick"],links:[["play","Play Store",P("com.india.orderonclick")],["web","Website","https://orderonclick.com/"],["web","Next.js build","https://order-on-click-next.vercel.app/"]]},
-{n:"Zever Galaxy",d:"Jewellery fashion app to browse and purchase.",dom:"E-commerce & retail",tech:[],st:"active",ids:["com.zevar.galaxy"],links:[["play","Play Store",P("com.zevar.galaxy")]]},
-{n:"Sev Bazaar",d:"Multi-vendor e-commerce app to order Sev and Namkeen from your favorite shop.",dom:"E-commerce & retail",tech:["Swift"],st:"active",ids:["com.sevbazaar.hp.sevbazaar"],links:[["play","Play Store",P("com.sevbazaar.hp.sevbazaar")],["ios","App Store",IOS("sev-bazaar","6444580287","")]]},
-{n:"Ranka Tents",d:"Find wedding and event decoration items. The iOS app is for suppliers.",dom:"Services & marketplace",tech:["Swift"],st:"active",ids:["com.ps.rankatent"],links:[["play","Play Store",P("com.ps.rankatent")],["ios","App Store (Suppliers)",IOS("ranka-tents-suppliers","6474994248")]]},
-{n:"Leave Management",d:"Manage employee leave requests, including approvals and rejections.",dom:"Business tools",tech:[],st:"active",ids:["com.leave.manage"],links:[["play","Play Store",P("com.leave.manage")]]},
-{n:"Bharat Mapping",d:"Keep track of Sangh Kshetras and Karyakartas across the country.",dom:"NGO & community",tech:[],st:"active",ids:["com.ps.bmap"],links:[["play","Play Store",P("com.ps.bmap")]]},
-{n:"Sewadata",d:"Skilled workers find jobs repairing small household electric items such as washing machines and geysers, plus plumbing tasks.",dom:"Services & marketplace",tech:[],st:"active",ids:["com.ps.sewadata"],links:[["play","Play Store",P("com.ps.sewadata")]]},
-{n:"Sewadisha",d:"Listed on both stores. The iOS app is Sewadisha 2024.",dom:"NGO & community",tech:["Swift"],st:"active",ids:["com.ps.sewadisha"],links:[["play","Play Store",P("com.ps.sewadisha")],["ios","App Store",IOS("sewadisha-2024","6450584673")]]},
-{n:"Unit Converter",d:"Area converter between acres, square centimeters, square feet, square miles and other units.",dom:"Utilities",tech:[],st:"active",ids:["com.ps.uc"],links:[["play","Play Store",P("com.ps.uc")]]},
-{n:"Sewagatha",d:"Stories of Sewa.",dom:"NGO & community",tech:[],st:"active",ids:["com.ps.sewagatha"],links:[["play","Play Store",P("com.ps.sewagatha")],["ios","App Store",IOS("sewagatha-stories-of-sewa","1636625756","kg")]]},
-{n:"Kanz",d:"Driver app and rider app, each on both stores.",dom:"Logistics & delivery",tech:[],st:"active",ids:["com.trioapps.kanzdriver","com.trioapps.kanzrider"],links:[["play","Play · Driver",P("com.trioapps.kanzdriver")],["play","Play · Rider",P("com.trioapps.kanzrider")],["ios","iOS · Driver",IOS("kanz-driver","6756306498","us")],["ios","iOS · Rider",IOS("kanz-rider","6756484070","us")]]},
-{n:"Kast IPL",d:"Online shopping destination for fast, easy and quick e-commerce.",dom:"E-commerce & retail",tech:[],st:"active",ids:["com.india.kastipl"],links:[["play","Play Store",P("com.india.kastipl")]]},
-{n:"Apna Tailor",d:"Find a skilled dressmaker for custom clothing. Three apps: tailor, customer and delivery (picks up from the customer, drops to the tailor).",dom:"Services & marketplace",tech:["React Native"],note:"Your notes say all three were in closed testing and about to be published. Check the Play Store for the current state.",st:"testing",ids:["com.apna.tailor","com.apna.tailor.customer","com.apna.tailor.delivery"],links:[["play","Play · Tailor",P("com.apna.tailor")],["play","Play · Customer",P("com.apna.tailor.customer")],["play","Play · Delivery",P("com.apna.tailor.delivery")],["test","Join test · Tailor","https://play.google.com/apps/testing/com.apna.tailor"],["test","Join test · Customer","https://play.google.com/apps/testing/com.apna.tailor.customer"],["test","Join test · Delivery","https://play.google.com/apps/testing/com.apna.tailor.delivery"],["apk","Old build (APK mirror)","https://apkpure.com/apna-tailor/com.apna.tailorapp"]]},
-{n:"GrowthAuction",d:"Property and asset e-auction for houses, plots, commercial spaces and vehicles, mostly bank auctions in Madhya Pradesh and elsewhere.",dom:"Real estate & CRM",tech:["Laravel"],note:"Web stack is marked \"likely PHP/Laravel\" in your notes.",st:"active",ids:["com.growth.auctions"],links:[["play","Play Store",P("com.growth.auctions")],["web","Website","https://growthauction.com/"]]},
-{n:"Bharat Properties",d:"All-in-one real estate app for buying, selling and renting properties across India.",dom:"Real estate & CRM",tech:[],st:"active",ids:["com.bharat.property"],links:[["play","Play Store",P("com.bharat.property")],["web","Website","https://www.bharatproperties.co/"]]},
-{n:"CRM Pratistha Management",d:"CRM for property agents and builders to manage profiles, visits, feedback and clients.",dom:"Real estate & CRM",tech:[],st:"active",ids:["com.bharatpropertys.crm"],links:[["play","Play Store",P("com.bharatpropertys.crm")]]},
-{n:"Bharat Property CRM & Customer",d:"CRM app connecting customers, agents and developers in one place.",dom:"Real estate & CRM",tech:[],st:"active",ids:["com.bharat.crm"],links:[["play","Play Store",P("com.bharat.crm")]]},
-{n:"Art On Click",d:"Learn, practice and explore different forms of art online.",dom:"Education",tech:[],st:"active",ids:["com.india.artonclick"],links:[["play","Play Store",P("com.india.artonclick")]]},
-{n:"TruckExpress",d:"Logistics app for customers and companies to book and track shipments, with a driver app for trips and fleet operations.",dom:"Logistics & delivery",tech:[],st:"active",ids:["com.truckexpress","com.truckexpress.driver"],links:[["play","Play · Customer",P("com.truckexpress")],["play","Play · Driver",P("com.truckexpress.driver")]]},
-{n:"Bhartiya Cinema",d:"Entertainment hub with movies, programs and videos for Indian cinema fans.",dom:"Entertainment & OTT",tech:[],st:"active",ids:["com.bhartiya.cinema"],links:[["play","Play Store",P("com.bhartiya.cinema")]]},
-{n:"Berry Bazaar",d:"Buy and sell like-new and gently used clothes at up to 90% off MRP.",dom:"E-commerce & retail",tech:[],st:"active",ids:["com.india.berrybazaar"],links:[["play","Play Store",P("com.india.berrybazaar")]]},
-{n:"Chanchal Milk",d:"Order, subscribe and recharge your wallet to get daily milk items delivered.",dom:"E-commerce & retail",tech:[],st:"active",ids:["com.india.mks"],links:[["play","Play Store",P("com.india.mks")]]},
-{n:"Chayan Chemicals",d:"Manufacturer and supplier of plant nutrients in India.",dom:"Agriculture",tech:[],st:"active",ids:["com.india.chayan"],links:[["play","Play Store",P("com.india.chayan")]]},
-{n:"Pawan Wagh Academy",d:"Topic-wise video lectures organised by class and subject.",dom:"Education",tech:[],st:"active",ids:["com.pwa.Pawan_Wagh_Academy"],links:[["play","Play Store",P("com.pwa.Pawan_Wagh_Academy")]]},
-{n:"Emansoon",d:"Agri-business start-up helping farmers get pesticides, fertilizers, seeds and equipment from trusted nearby shops.",dom:"Agriculture",tech:[],st:"active",ids:["com.india.emansoon"],links:[["play","Play Store",P("com.india.emansoon")]]},
-{n:"Vanvasi Kalyan Ashram",d:"Record, track and report Sewa Karya activities for tribal welfare.",dom:"NGO & community",tech:["Swift"],st:"active",ids:["com.ps.vanvasi"],links:[["play","Play Store",P("com.ps.vanvasi")],["ios","App Store",IOS("vanvasi-kalyan-ashram","6742019079")]]},
-{n:"RSS Malwa Prant",d:"Work-reporting app for tracking Shakha activities across the Malwa region.",dom:"NGO & community",tech:["Swift"],st:"active",ids:["com.ps.rss_malwa"],links:[["play","Play Store",P("com.ps.rss_malwa")],["ios","App Store",IOS("rss-malwa-prant","6740914484")]]},
-{n:"Speedo",d:"Same-day courier app.",dom:"Logistics & delivery",tech:[],st:"active",ids:["com.ps.speedo"],links:[["play","Play Store",P("com.ps.speedo")]]},
-{n:"Schoolware",d:"School management for attendance, student information, classes and reports. Teacher app, parent app and web portal.",dom:"Education",tech:[],st:"active",ids:["com.schoolware.teacher","com.schoolware.parent"],links:[["play","Play · Teacher",P("com.schoolware.teacher")],["play","Play · Parent",P("com.schoolware.parent")],["web","Web portal","https://schoolware.parkhya.co.in/"]]},
-{n:"Bingr",d:"Find what to watch on OTT.",dom:"Entertainment & OTT",tech:[],st:"active",ids:["com.ps.bingr"],links:[["play","Play Store",P("com.ps.bingr")]]},
-{n:"Move It",d:"Moving and delivery app plus a helper app.",dom:"Logistics & delivery",tech:["Swift"],st:"active",ids:["id1487797537","id1488199360"],links:[["ios","iOS · Moving & Delivery",IOS("move-it-moving-delivery","1487797537")],["ios","iOS · Helper",IOS("move-it-helper","1488199360")]]},
-{n:"Butttalks",d:"iOS app listed on the App Store.",dom:"Social & dating",tech:["Swift"],st:"active",ids:["id1562714136"],links:[["ios","App Store",IOS("butttalks","1562714136")]]},
-{n:"World Intellectual Foundation",d:"iOS app listed on the App Store.",dom:"NGO & community",tech:["Swift"],st:"active",ids:["id6449592843"],links:[["ios","App Store",IOS("world-intellectual-foundation","6449592843")]]},
-
-/* ---------- Archive: only found on APK mirrors, status unverified ---------- */
-{n:"Sekraby",d:"Order spare parts.",dom:"E-commerce & retail",tech:[],t:"archive",st:"verify",note:"The Play link uses the package com.xcodie.indyguide, while the APK mirror lists com.screen.sekraby.",ids:["com.xcodie.indyguide"],links:[["play","Play Store (indyguide)",P("com.xcodie.indyguide")],["apk","APK mirror","https://apkpure.com/sekraby-order-spare-parts/com.screen.sekraby"]]},
-{n:"Dingur",d:"Found only on an APK mirror.",dom:"Other",tech:[],st:"verify",ids:["com.ding.dingur"],links:[["apk","APK mirror","https://apkpure.com/dingur/com.ding.dingur"]]},
-{n:"Motivfit",d:"Simple training app with social features for gym-goers, strength and hypertrophy trainers and fitness fans.",dom:"Health & fitness",tech:[],st:"verify",ids:["com.ps.motivfit"],links:[["apk","APK mirror","https://apkpure.net/motivfit/com.ps.motivfit"]]},
-{n:"Fitgrit",d:"Find and chat with fitness friends nearby who share your interests.",dom:"Health & fitness",tech:[],st:"verify",ids:["com.ps.fitgrit"],links:[["apk","APK mirror","https://apkpure.net/fitgrit-active/com.ps.fitgrit"]]},
-{n:"Where@",d:"See what is on tonight at your favorite venues and which events your friends are attending.",dom:"Social & dating",tech:[],st:"verify",ids:["com.whereat"],links:[["apk","APK mirror","https://apkpure.net/where-app/com.whereat"]]},
-{n:"Krave",d:"Gay chat and dating app.",dom:"Social & dating",tech:[],st:"verify",ids:["com.krave.kraveapp"],links:[["apk","APK mirror","https://apkpure.com/krave-gay-chat-gay-dating/com.krave.kraveapp"]]},
-{n:"Little Wish",d:"Roleplay with a like-minded community.",dom:"Social & dating",tech:[],st:"verify",ids:["com.ps.littlewish"],links:[["apk","APK mirror","https://apkpure.com/little-wish-%E2%80%93-roleplay-now/com.ps.littlewish"]]},
-
-/* ---------- Web platforms ---------- */
-{n:"eBasket",d:"Grocery and e-commerce web client, hosted on Cloudflare Pages.",dom:"E-commerce & retail",tech:["React","Vite"],st:"active",links:[["web","Website","https://ebasket-client.pages.dev/"]]},
-{n:"Atal Foundation",d:"NGO for youth empowerment, education and social welfare. ISO 9001:2015 certified and volunteer driven.",dom:"NGO & community",tech:["React"],note:"React is marked \"likely\" in your notes.",st:"active",links:[["web","Website","https://atalfoundation.org/"]]},
-{n:"DAVKT",d:"Test site for an educational portal, used to try features before they go live.",dom:"Education",tech:["Laravel"],note:"PHP/Laravel is marked \"likely\" in your notes.",st:"staging",links:[["web","Staging site","https://staging.davkt.org/"]]},
-{n:"Flipzy",d:"Startup and brand showcase site.",dom:"Brand & marketing sites",tech:["Next.js","React"],st:"active",links:[["web","Website","https://flipzy-website.vercel.app/"]]},
-{n:"CRM CP Admin",d:"Admin dashboard for managing clients, leads and sales activity.",dom:"Business tools",tech:["Next.js","React"],st:"active",links:[["web","Dashboard","https://crm-cp-admin.vercel.app/"]]},
-{n:"Krishi Milan",d:"Agro store marketplace.",dom:"Agriculture",tech:[],st:"active",links:[["web","Website","https://krishimilan.com/"]]},
-{n:"Book Your Pandit",d:"Connect with experienced pandits for religious ceremonies. Search by city, category and puja type (online or offline) and buy pooja kits.",dom:"Services & marketplace",tech:[],st:"active",links:[["web","Website","https://bookyourpandit.in/"]]},
-{n:"Trade Master Invoice",d:"Web tool to create, track and manage business invoices.",dom:"Business tools",tech:[],st:"active",links:[["web","Website","https://trade-master-invoice.vercel.app/"]]},
-{n:"Qroffy",d:"Web app. Only the login page is in your notes.",dom:"Other",tech:[],st:"active",links:[["web","Login page","https://web.qroffy.com/login"]]},
-{n:"GlobeOnX",d:"Web app. No description in your notes.",dom:"Other",tech:[],st:"active",links:[["web","Website","https://web.globeonx.com/"]]},
-{n:"Hospital Management System",d:"Demo set for a hospital system: super admin, hospital admin, landing page and front-desk web app.",dom:"Healthcare",tech:[],note:"Demo logins in your notes are left out of this page on purpose.",st:"staging",links:[["web","Super admin","https://hms-super-admin.vercel.app/dashboard"],["web","Hospital admin","https://hms-admin-demo.vercel.app/login"],["web","Landing page","https://hms-landing-one.vercel.app/"],["web","Front desk","https://hms-web-app-demo.vercel.app/"]]},
-{n:"Well Janhit Chemist",d:"Website for a chemist store.",dom:"Healthcare",tech:[],st:"active",links:[["web","Website","https://welljanhitchemist.com/"]]},
-{n:"OTT News",d:"News web app for the OTT space.",dom:"Entertainment & OTT",tech:[],st:"active",links:[["web","Website","https://ott-news-web.vercel.app/"]]},
-{n:"TaskGrid",d:"Landing page for TaskGrid.",dom:"Business tools",tech:[],st:"active",links:[["web","Landing page","https://task-grid-landing.vercel.app/"]]}
-];
-
-/* ---------- Past client websites ---------- */
-var C=function(n,u,d){D.push({n:n,d:d||"Past client website.",dom:"Brand & marketing sites",tech:[],t:"client",st:"active",links:[["web","Website",u]]});};
-C("AirplayFM","https://airplayfm.nl/");
-C("Outline Graphix","https://outlinegraphix.com/");
-C("Immensity Form","https://immensityform.com/");
-C("Stetsel","https://stetsel.com/");
-C("Queenstown Travels","https://queenstowntravels.co.nz/","Past client website for a travel business.");
-C("Moon Astrology","https://moonastrology.in/","Past client website for an astrology business.");
-C("KJW Welding","https://kjwwelding.co.nz/","Past client website for a welding business.");
-C("Active Tour","https://activetour.uz/","Past client website for a tour business.");
-C("USSB Pro","https://ussbpro.com/");
-C("The Render Unit","https://therenderunit.com/");
-C("Design Scopes","http://designscopes.com/");
-C("Blossoms","https://blossoms.com.au/");
-C("Triaxid","https://triaxid.com/");
-C("Madasasa","https://www.madasasa.com/");
-C("Sujay's Photography","https://sujaysphotography.com.au/","Past client website for a photographer.");
-C("Ultimate Solutions","http://www.ultimate-solutions.co.nz/");
-C("Concept Fitness","http://conceptfitness.co.nz/","Past client website for a fitness business.");
-
-/* ---------- helpers ---------- */
-var KL={play:"Android",ios:"iOS",web:"Web",apk:"APK mirror",test:"Testing"};
-var SL={active:"Active",testing:"Closed testing",staging:"Staging / demo",verify:"Needs check"};
-var TL={mobile:"Mobile apps",web:"Web platforms",client:"Past client websites",archive:"Archive: found only on APK mirrors"};
-var TN={mobile:"Apps with a Play Store or App Store link.",web:"Sites and dashboards that live on the web.",client:"Websites built for outside clients.",archive:"Confirm whether these are still on the Play Store before relying on them."};
-var TORDER=["mobile","web","client","archive"];
-
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function host(u){try{return new URL(u).hostname.replace(/^www\./,"");}catch(e){return u;}}
-function typeOf(p){
-  if(p.t)return p.t;
-  return p.links.some(function(l){return l[0]==="play"||l[0]==="ios";})?"mobile":"web";
-}
-function has(p,k){return p.links.some(function(l){return l[0]===k;});}
-D.forEach(function(p){
-  p.type=typeOf(p);
-  if(!p.tech.length)p.techKeys=["Not recorded"];else p.techKeys=p.tech;
-  p.idList=p.ids&&p.ids.length?p.ids:[host(p.links[0][2])];
-  p.hay=(p.n+" "+p.d+" "+p.dom+" "+p.tech.join(" ")+" "+p.idList.join(" ")+" "+p.links.map(function(l){return l[1]+" "+l[2];}).join(" ")).toLowerCase();
-});
-
-var TABS=[
-  ["all","All",function(){return true;}],
-  ["play","Play Store",function(p){return has(p,"play");}],
-  ["ios","App Store",function(p){return has(p,"ios");}],
-  ["web","Web",function(p){return has(p,"web")&&p.type!=="client";}],
-  ["client","Client sites",function(p){return p.type==="client";}],
-  ["check","Needs check",function(p){return p.st==="verify";}]
-];
-
-var S={tab:"all",q:"",dom:{},tech:{},st:{},group:"type"};
-
-function uniq(arr){return arr.filter(function(v,i){return arr.indexOf(v)===i;});}
-function counts(fn){var m={};D.forEach(function(p){fn(p).forEach(function(k){m[k]=(m[k]||0)+1;});});return m;}
-function sortedKeys(m,last){
-  return Object.keys(m).sort(function(a,b){
-    if(a===last)return 1; if(b===last)return -1;
-    return a.localeCompare(b);
-  });
-}
-
-/* ---------- static controls ---------- */
-var tabsEl=document.getElementById("tabs");
-TABS.forEach(function(t){
-  var n=D.filter(t[2]).length;
-  var b=document.createElement("button");
-  b.type="button";b.className="tab";b.dataset.k=t[0];
-  b.innerHTML=esc(t[1])+' <span class="n">'+n+'</span>';
-  b.addEventListener("click",function(){S.tab=t[0];render();});
-  tabsEl.appendChild(b);
-});
-
-function chipGroup(id,key,map,order,labelFn){
-  var el=document.getElementById(id);
-  order.forEach(function(k){
-    var b=document.createElement("button");
-    b.type="button";b.className="chip";b.dataset.k=k;
-    b.innerHTML=esc(labelFn?labelFn(k):k)+' <span class="n">'+map[k]+'</span>';
-    b.addEventListener("click",function(){
-      if(S[key][k])delete S[key][k];else S[key][k]=true;
-      render();
-    });
-    el.appendChild(b);
-  });
-}
-var domMap=counts(function(p){return [p.dom];});
-var techMap=counts(function(p){return p.techKeys;});
-var stMap=counts(function(p){return [p.st];});
-chipGroup("f-dom","dom",domMap,sortedKeys(domMap,"Other"));
-chipGroup("f-tech","tech",techMap,sortedKeys(techMap,"Not recorded"));
-chipGroup("f-st","st",stMap,["active","testing","staging","verify"].filter(function(k){return stMap[k];}),function(k){return SL[k];});
-
-document.getElementById("q").addEventListener("input",function(e){S.q=e.target.value.trim().toLowerCase();render();});
-document.getElementById("group").addEventListener("change",function(e){S.group=e.target.value;render();});
-document.getElementById("clear").addEventListener("click",function(){
-  S.dom={};S.tech={};S.st={};S.q="";S.tab="all";
-  document.getElementById("q").value="";
-  render();
-});
-var aside=document.getElementById("aside"),ft=document.getElementById("ftoggle");
-ft.addEventListener("click",function(){
-  var o=aside.classList.toggle("open");
-  ft.setAttribute("aria-expanded",o?"true":"false");
-});
-document.getElementById("theme").addEventListener("click",function(){
-  var root=document.documentElement;
-  var cur=root.getAttribute("data-theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
-  var next=cur==="dark"?"light":"dark";
-  root.setAttribute("data-theme",next);
-  try{localStorage.setItem("pi-theme",next);}catch(e){}
-});
-try{var saved=localStorage.getItem("pi-theme");if(saved==="dark"||saved==="light")document.documentElement.setAttribute("data-theme",saved);}catch(e){}
-
-/* ---------- render ---------- */
-function active(map){return Object.keys(map);}
-function filtered(){
-  var tabFn=TABS.filter(function(t){return t[0]===S.tab;})[0][2];
-  var d=active(S.dom),t=active(S.tech),s=active(S.st);
-  return D.filter(function(p){
-    if(!tabFn(p))return false;
-    if(S.q&&p.hay.indexOf(S.q)<0)return false;
-    if(d.length&&d.indexOf(p.dom)<0)return false;
-    if(s.length&&s.indexOf(p.st)<0)return false;
-    if(t.length&&!p.techKeys.some(function(k){return t.indexOf(k)>=0;}))return false;
-    return true;
-  });
-}
-function card(p){
-  var kinds=uniq(p.links.map(function(l){return l[0];}));
-  var plats=kinds.map(function(k){return '<span class="plat" data-k="'+k+'"><i></i>'+KL[k]+'</span>';}).join("");
-  var tags='<span class="tag dom">'+esc(p.dom)+'</span>'+p.tech.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("");
-  var ids=p.idList[0]+(p.idList.length>1?"  +"+(p.idList.length-1)+" more":"");
-  var links=p.links.map(function(l){return '<a class="lk" href="'+esc(l[2])+'" target="_blank" rel="noopener noreferrer">'+esc(l[1])+' ↗</a>';}).join("");
-  return '<article class="card">'
-    +'<div class="top"><div class="plats">'+plats+'</div><span class="pill" data-s="'+p.st+'">'+SL[p.st]+'</span></div>'
-    +'<h3>'+esc(p.n)+'</h3>'
-    +'<p class="desc">'+esc(p.d)+'</p>'
-    +(p.note?'<p class="note">'+esc(p.note)+'</p>':'')
-    +'<div class="tags">'+tags+'</div>'
-    +'<div class="ids">'+esc(ids)+'</div>'
-    +'<div class="links">'+links+'</div>'
-    +'</article>';
-}
-function groupsOf(list){
-  if(S.group==="none")return [{key:"All projects",items:list}];
-  var map={};
-  list.forEach(function(p){
-    var keys=S.group==="type"?[p.type]:S.group==="dom"?[p.dom]:p.techKeys;
-    keys.forEach(function(k){(map[k]=map[k]||[]).push(p);});
-  });
-  var keys=Object.keys(map);
-  if(S.group==="type")keys.sort(function(a,b){return TORDER.indexOf(a)-TORDER.indexOf(b);});
-  else keys.sort(function(a,b){
-    var last=S.group==="dom"?"Other":"Not recorded";
-    if(a===last)return 1; if(b===last)return -1;
-    return a.localeCompare(b);
-  });
-  return keys.map(function(k){return {key:k,items:map[k]};});
-}
-function render(){
-  Array.prototype.forEach.call(tabsEl.children,function(b){b.setAttribute("aria-pressed",b.dataset.k===S.tab?"true":"false");});
-  ["f-dom:dom","f-tech:tech","f-st:st"].forEach(function(x){
-    var parts=x.split(":");
-    Array.prototype.forEach.call(document.getElementById(parts[0]).children,function(b){
-      b.setAttribute("aria-pressed",S[parts[1]][b.dataset.k]?"true":"false");
-    });
-  });
-  var list=filtered();
-  document.getElementById("count").textContent="Showing "+list.length+" of "+D.length+" projects";
-  var out=document.getElementById("results");
-  if(!list.length){
-    out.innerHTML='<div class="empty"><span>No projects match these filters.</span><button class="clear" type="button" id="clear2">Clear all filters</button></div>';
-    document.getElementById("clear2").addEventListener("click",function(){document.getElementById("clear").click();});
-    return;
-  }
-  out.innerHTML=groupsOf(list).map(function(g){
-    var head=S.group==="type"?TL[g.key]:g.key;
-    var note=S.group==="type"?TN[g.key]:"";
-    g.items.sort(function(a,b){return a.n.localeCompare(b.n);});
-    return '<section class="sec"><div class="sec-h"><h2>'+esc(head)+'</h2><span class="n">'+g.items.length+'</span>'
-      +(note?'<p class="sec-note">'+esc(note)+'</p>':'')+'</div>'
-      +'<div class="grid">'+g.items.map(card).join("")+'</div></section>';
-  }).join("");
-}
-render();
-})();
-</script>
-
-</body></html>
+var D=[];
+function add(t,n,dom,d,links,tech,st,note){D.push({t:t,n:n,dom:dom,d:d,links:links,tech:tech?tech.split(","):["Not recorded"],st:st||"Active",note:note||""})}
+function w(n,dom,d,u,tech,st,note){add("web",n,dom,d,typeof u=="string"?[["Website",u]]:u,tech,st,note)}
+var E="E-commerce & retail",S="Services & marketplace",R="Real estate & CRM",B="Business tools",N="NGO & community",H="Healthcare",O="Entertainment & OTT";
+w("BLF Live",O,"OTT streaming platform.","https://blflive.com/");
+w("Order On Click",E,"Online shopping, home delivery and hire-on-rent services across India, run with Electro Life Technical (India) Pvt. Ltd.",[["Website","https://orderonclick.com/"],["Next.js build","https://order-on-click-next.vercel.app/"]],"Next.js,Laravel","","Your notes list the web build as both React/Next.js and PHP/Laravel. Confirm which is current.");
+w("GrowthAuction",R,"Property and asset e-auctions, mostly bank auctions.","https://growthauction.com/","Laravel","","Marked “likely PHP/Laravel” in your notes.");
+w("Bharat Properties",R,"Buy, sell and rent properties across India.","https://www.bharatproperties.co/");
+w("Schoolware",'Education',"School management portal for attendance, students, classes and reports.","https://schoolware.parkhya.co.in/");
+w("eBasket",E,"Grocery and e-commerce web client on Cloudflare Pages.","https://ebasket-client.pages.dev/","React,Vite");
+w("Atal Foundation",N,"NGO for youth empowerment, education and social welfare. ISO 9001:2015 certified and volunteer driven.","https://atalfoundation.org/","React","","React is marked “likely” in your notes.");
+w("DAVKT",'Education',"Test site for an educational portal.","https://staging.davkt.org/","Laravel","Staging / demo","PHP/Laravel is marked “likely” in your notes.");
+w("Flipzy","Brand & marketing sites","Startup and brand showcase site.","https://flipzy-website.vercel.app/","Next.js,React");
+w("CRM CP Admin",B,"Admin dashboard for clients, leads and sales activity.","https://crm-cp-admin.vercel.app/","Next.js,React");
+w("Krishi Milan","Agriculture","Agro store marketplace.","https://krishimilan.com/");
+w("Book Your Pandit",S,"Find pandits by city and puja type, online or offline, and buy pooja kits.","https://bookyourpandit.in/");
+w("Trade Master Invoice",B,"Create, track and manage business invoices.","https://trade-master-invoice.vercel.app/");
+w("Qroffy","Other","Web app. Only the login page is in your notes.","https://web.qroffy.com/login");
+w("GlobeOnX","Other","Web app. No description in your notes.","https://web.globeonx.com/");
+w("Hospital Management System",H,"Demo set: super admin, hospital admin, landing page and front desk. Demo logins are left out on purpose.",[["Super admin","https://hms-super-admin.vercel.app/dashboard"],["Hospital admin","https://hms-admin-demo.vercel.app/login"],["Landing page","https://hms-landing-one.vercel.app/"],["Front desk","https://hms-web-app-demo.vercel.app/"]],"","Staging / demo");
+w("Well Janhit Chemist",H,"Website for a chemist store.","https://welljanhitchemist.com/");
+w("OTT News",O,"News web app for the OTT space.","https://ott-news-web.vercel.app/");
+w("TaskGrid",B,"Landing page for TaskGrid.","https://task-grid-landing.vercel.app/");
+"AirplayFM|airplayfm.nl;Outline Graphix|outlinegraphix.com;Immensity Form|immensityform.com;Stetsel|stetsel.com;Queenstown Travels|queenstowntravels.co.nz|travel business;Moon Astrology|moonastrology.in|astrology business;KJW Welding|kjwwelding.co.nz|welding business;Active Tour|activetour.uz|tour business;USSB Pro|ussbpro.com;The Render Unit|therenderunit.com;Design Scopes|http://designscopes.com;Blossoms|blossoms.com.au;Triaxid|triaxid.com;Madasasa|www.madasasa.com;Sujay’s Photography|sujaysphotography.com.au|photographer;Ultimate Solutions|http://www.ultimate-solutions.co.nz;Concept Fitness|http://conceptfitness.co.nz|fitness business".split(";").forEach(function(s){var p=s.split("|"),u=p[1].indexOf("http")?"https://"+p[1]+"/":p[1]+"/";add("client",p[0],"Brand & marketing sites","Past client website"+(p[2]?" for a "+p[2]:"")+".",[["Website",u]])});
+var T={web:"Web platforms",client:"Past client websites"},tab="all";
+function $(i){return document.getElementById(i)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+[["dom","All domains",function(p){return [p.dom]}],["tech","All tech",function(p){return p.tech}],["st","All statuses",function(p){return [p.st]}]].forEach(function(f){var v=[];D.forEach(function(p){f[2](p).forEach(function(k){if(v.indexOf(k)<0)v.push(k)})});$(f[0]).innerHTML='<option value="">'+f[1]+'</option>'+v.sort().map(function(k){return "<option>"+esc(k)+"</option>"}).join("");$(f[0]).onchange=draw});
+["all","web","client"].forEach(function(k){var b=document.createElement("button");b.textContent=(k=="all"?"All":T[k])+" ("+D.filter(function(p){return k=="all"||p.t==k}).length+")";b.onclick=function(){tab=k;draw()};b.dataset.k=k;$("tabs").appendChild(b)});
+$("q").oninput=draw;
+function draw(){var q=$("q").value.trim().toLowerCase(),d=$("dom").value,t=$("tech").value,s=$("st").value;
+var L=D.filter(function(p){return (tab=="all"||p.t==tab)&&(!d||p.dom==d)&&(!t||p.tech.indexOf(t)>=0)&&(!s||p.st==s)&&(p.n+" "+p.d+" "+p.dom+" "+p.tech+" "+p.links).toLowerCase().indexOf(q)>=0});
+[].forEach.call($("tabs").children,function(b){b.setAttribute("aria-pressed",b.dataset.k==tab)});
+$("count").textContent=L.length?"Showing "+L.length+" of "+D.length+" projects":"No projects match. Clear the search or set filters to All.";
+$("out").innerHTML=Object.keys(T).map(function(k){var g=L.filter(function(p){return p.t==k}).sort(function(a,b){return a.n.localeCompare(b.n)});return g.length?"<h2>"+T[k]+"</h2><div class=grid>"+g.map(function(p){return "<article><h3>"+esc(p.n)+"</h3><small>"+esc([p.dom,p.st].concat(p.tech[0]=="Not recorded"?[]:p.tech).join(", "))+"</small><p>"+esc(p.d)+"</p>"+(p.note?"<small>"+esc(p.note)+"</small>":"")+'<div class=links>'+p.links.map(function(l){return '<a target="_blank" rel="noopener" href="'+l[1]+'">'+l[0]+"</a>"}).join("")+"</div></article>"}).join("")+"</div>":""}).join("")}
+draw();
+</script></body></html>
